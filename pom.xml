@@ -18,7 +18,7 @@
 
     <modules>
         <module>apps/url-shortener-api</module>
-        <module>apps/sequence-generator</module>
+        <module>apps/id-generator</module>
     </modules>
 
     <url/>
