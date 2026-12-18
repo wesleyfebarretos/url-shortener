@@ -40,5 +40,6 @@ public class IdGeneratorApplication {
     }
 
     @Configuration(proxyBeanMethods = false)
-    static class MigrationConfiguration {}
+    static class MigrationConfiguration {
+    }
 }
