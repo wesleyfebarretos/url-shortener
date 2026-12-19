@@ -11,6 +11,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 import java.util.concurrent.Callable;
+import java.util.stream.LongStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.greaterThan;
@@ -56,7 +57,7 @@ public class IdAllocationsControllerTest extends HttpBaseIntegrationTest{
             return id.longValue();
         };
 
-        int workers = 700;
+        int workers = 100;
         int callsPerWorker = 101;
 
         List<Long> ids = ConcurrentCalls.run(workers, callsPerWorker, generateId);
@@ -64,6 +65,9 @@ public class IdAllocationsControllerTest extends HttpBaseIntegrationTest{
         assertThat(ids)
                 .hasSize(workers * callsPerWorker)
                 .allMatch(id -> id > 0)
-                .doesNotHaveDuplicates();
+                .doesNotHaveDuplicates()
+                .containsExactlyInAnyOrderElementsOf(
+                        LongStream.rangeClosed(1, workers * callsPerWorker).boxed().toList()
+                );
     }
 }
