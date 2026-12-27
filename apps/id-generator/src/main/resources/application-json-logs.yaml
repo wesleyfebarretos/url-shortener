@@ -1,0 +1,9 @@
+# Use case: a collector reading and parsing the application stdout to labels in Loki.
+logging:
+  structured:
+    format:
+      console: ecs
+    ecs:
+      service:
+        name: ${spring.application.name}
+        environment: ${environment:local}

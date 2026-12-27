@@ -1,4 +1,15 @@
 spring:
+  docker:
+    compose:
+      enabled: false
+
+  profiles:
+    group:
+      local: ["otlp-logs", "observability", "docker" ]
+      dev: [ "json-logs", "observability" ]
+      uat: [ "json-logs", "observability" ]
+      prod: [ "json-logs", "observability" ]
+
   application:
     name: id-generator
 
@@ -16,3 +27,6 @@ management:
       probes:
         enabled: true
         add-additional-paths: true
+      group:
+        readiness:
+          include: readinessState, db

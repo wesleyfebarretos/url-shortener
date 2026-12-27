@@ -1,0 +1,7 @@
+# Use case: push mode with OTLP to Loki, very useful when no collector is reading the stdout
+management:
+  opentelemetry:
+    logging:
+      export:
+        otlp:
+          endpoint: ${OTEL_COLLECTOR_URL:http://localhost:4318}/v1/logs

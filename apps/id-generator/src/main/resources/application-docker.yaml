@@ -1,0 +1,14 @@
+---
+spring:
+  docker:
+    compose:
+      enabled: true
+---
+spring:
+  config:
+    activate:
+      on-profile: observability
+  docker:
+    compose:
+      profiles:
+        active: observability
