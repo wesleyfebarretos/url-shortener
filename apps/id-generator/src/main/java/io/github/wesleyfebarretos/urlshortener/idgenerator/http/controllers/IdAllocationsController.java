@@ -29,7 +29,6 @@ public class IdAllocationsController {
             return new NextIdResponse(new Data(id));
         }
 
-        record Data(long id) {
-        }
+        record Data(long id) {}
     }
 }

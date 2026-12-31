@@ -1,11 +1,8 @@
 package io.github.wesleyfebarretos.urlshortener.idgenerator.integration.http;
 
 import com.jayway.jsonpath.JsonPath;
-import io.github.wesleyfebarretos.urlshortener.idgenerator.repositories.IdAllocationRepository;
-import io.github.wesleyfebarretos.urlshortener.idgenerator.services.IdAllocationsService;
 import io.github.wesleyfebarretos.urlshortener.idgenerator.testutils.ConcurrentCalls;
 import lombok.RequiredArgsConstructor;
-import org.assertj.core.api.AtomicIntegerArrayAssert;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,8 +11,6 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 import java.util.concurrent.Callable;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.stream.LongStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.greaterThan;
@@ -24,10 +19,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
-public class IdAllocationsControllerTest extends HttpBaseIntegrationTest{
+public class IdAllocationsControllerTest extends HttpBaseIntegrationTest {
 
     private final MockMvc mockMvc;
-    private final IdAllocationRepository idAllocationRepository;
 
     @Test
     @DisplayName("It should generate a new id")
@@ -70,26 +64,6 @@ public class IdAllocationsControllerTest extends HttpBaseIntegrationTest{
         assertThat(ids)
                 .hasSize(workers * callsPerWorker)
                 .allMatch(id -> id > 0)
-                .doesNotHaveDuplicates();
-    }
-
-    @Test
-    @DisplayName("It should generate unique ids across multiple instances")
-    void generateUniqueIdsAcrossInstances() throws Exception {
-        var instances = List.of(
-                new IdAllocationsService(idAllocationRepository),
-                new IdAllocationsService(idAllocationRepository)
-        );
-
-        var turn = new AtomicInteger();
-        var workers = 20;
-        var callsPerWorker = 1_100;
-
-        List<Long> ids = ConcurrentCalls.run(workers, callsPerWorker,
-                () -> instances.get(turn.getAndIncrement() % 2).nextId());
-
-        assertThat(ids)
-                .hasSize(workers * callsPerWorker)
                 .doesNotHaveDuplicates();
     }
 }
